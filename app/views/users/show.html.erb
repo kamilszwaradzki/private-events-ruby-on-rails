@@ -1,0 +1,38 @@
+<h1><%= @user.email %></h1>
+
+<h2>Events created by <%= @user.email %></h2>
+<ul>
+  <% @user.events.each do |event| %>
+    <li><%= link_to event.title, event_path(event) %></li>
+  <% end %>
+</ul>
+
+<h2>Upcoming events</h2>
+<% upcoming_events = @user.attended_events.select { |e| e.start_at && e.start_at > Time.current } %>
+<% if upcoming_events.any? %>
+  <ul>
+    <% upcoming_events.each do |event| %>
+      <li>
+        <%= link_to event.title, event_path(event) %>  
+        (<%= event.start_at.strftime("%B %d, %Y %H:%M") %>)
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No upcoming events.</p>
+<% end %>
+
+<h2>Past events</h2>
+<% past_events = @user.attended_events.select { |e| e.start_at && e.start_at <= Time.current } %>
+<% if past_events.any? %>
+  <ul>
+    <% past_events.each do |event| %>
+      <li>
+        <%= link_to event.title, event_path(event) %>  
+        (<%= event.start_at.strftime("%B %d, %Y %H:%M") %>)
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No past events.</p>
+<% end %>

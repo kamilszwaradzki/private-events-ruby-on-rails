@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
   devise_for :users
-  resources :events
+
+  resources :users, only: [:show]
+
+  resources :events do
+    resources :event_attendances, only: [:create, :destroy]
+  end
   get "events/index"
 
   root "events#index"

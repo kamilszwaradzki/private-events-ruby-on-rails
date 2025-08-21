@@ -1,15 +1,19 @@
 <h1><%= @event.title %></h1>
-
 <p><%= @event.start_at %></p>
 <p><%= @event.location %></p>
 
-<div class="btn-group">
-  <%= link_to "Edit", edit_event_path(@event), class:"btn btn-warning rounded-end-0 rounded-start-2" %>
-  <%= link_to "Destroy",
-              event_path(@event),
-              data: {
-                turbo_method: :delete,
-                turbo_confirm: "Are you sure?"
-              },
-              class: "btn btn-danger rounded-start-0 rounded-end-2" %>
-</div>
+
+<% if @event.attendees.include?(current_user) %>
+  <%= button_to "Leave event", event_event_attendance_path(@event, current_user.event_attendances.find_by(attended_event: @event)),
+                method: :delete, class: "btn btn-danger" %>
+<% else %>
+  <%= button_to "Attend event", event_event_attendances_path(@event),
+                method: :post, class: "btn btn-primary" %>
+<% end %>
+
+<h3>Attendees:</h3>
+<ul>
+  <% @event.attendees.each do |attendee| %>
+    <li><%= attendee.email %></li>
+  <% end %>
+</ul>
