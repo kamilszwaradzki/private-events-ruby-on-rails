@@ -1,4 +1,23 @@
 <h1>Events</h1>
+<nav>
+  <%= link_to "All Events", events_path %> |
+  <%= link_to "Upcoming Events", "#upcoming" %> |
+  <%= link_to "Past Events", "#past" %>
+</nav>
+
+<h2 id="upcoming">Upcoming Events</h2>
+<% @upcoming_events.each do |event| %>
+  <p><%= link_to event.title, event_path(event) %> 
+     (<%= event.start_at.strftime("%B %d, %Y %H:%M") %>)
+  </p>
+<% end %>
+
+<h2 id="past">Past Events</h2>
+<% @past_events.each do |event| %>
+  <p><%= link_to event.title, event_path(event) %> 
+     (<%= event.start_at.strftime("%B %d, %Y %H:%M") %>)
+  </p>
+<% end %>
 <div class="mb-3">
     <%= link_to "New Event", new_event_path, class: "btn btn-success" %>
 </div>

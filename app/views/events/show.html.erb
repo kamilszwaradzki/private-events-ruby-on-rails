@@ -1,3 +1,6 @@
+<% if @event.creator == current_user %>
+  <%= button_to "Toggle visibility", toggle_visibility_event_path(@event), method: :patch %>
+<% end %>
 <h1><%= @event.title %></h1>
 <p><%= @event.start_at %></p>
 <p><%= @event.location %></p>

@@ -5,6 +5,9 @@ Rails.application.routes.draw do
 
   resources :events do
     resources :event_attendances, only: [:create, :destroy]
+    member do
+      patch :toggle_visibility
+    end
   end
   get "events/index"
 
