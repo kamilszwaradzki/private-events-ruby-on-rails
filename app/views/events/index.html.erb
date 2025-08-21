@@ -1,0 +1,22 @@
+<h1>Events</h1>
+<div class="mb-3">
+    <%= link_to "New Event", new_event_path, class: "btn btn-success" %>
+</div>
+<% if user_signed_in? %>
+    <div>
+        <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-success" %>
+    </div>
+<% end %>
+<% @events.each do |event| %>
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title"><%= event.title %></h5>
+        <p class="card-text"><%= event.start_at %></p>
+        <p><%= event.location %></p>
+        <% if user_signed_in? %>
+            <p><%= event.location %></p>
+        <% end %>
+    </div>
+</div>
+<% end %>
+
